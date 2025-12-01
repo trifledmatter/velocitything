@@ -1,0 +1,37 @@
+{
+  "name": "velocity",
+  "version": "1.0.0",
+  "description": "Express.js-like framework for NWEP protocol",
+  "main": "dist/src/index.js",
+  "type": "module",
+  "exports": {
+    ".": "./dist/src/index.js"
+  },
+  "scripts": {
+    "build": "tsc && cp -r quiche-napi dist/",
+    "build:watch": "tsc --watch",
+    "type-check": "tsc --noEmit",
+    "lint": "biome lint .",
+    "lint:fix": "biome lint --write .",
+    "format": "biome format .",
+    "format:fix": "biome format --write .",
+    "check": "biome check .",
+    "check:fix": "biome check --write .",
+    "example:server": "node dist/examples/basic-server.js",
+    "example:client": "node dist/examples/basic-client.js",
+    "example:client:quick": "node dist/examples/basic-client.js --host ::1 --port 4433 --method READ --path /",
+    "dev": "npm run build && npm run example:server",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.8",
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "zod": "^4.1.13"
+  }
+}
