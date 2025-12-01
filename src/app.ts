@@ -1,5 +1,5 @@
 import dgram from "node:dgram";
-import { lib } from "./mod.js";
+import lib from "../quiche-napi";
 // import {
 //   Config,
 //   Connection,
